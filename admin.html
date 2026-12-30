@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .kpi { background: var(--bg-secondary); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 20px; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--accent); }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .box { background: var(--bg-secondary); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .bar-track { height: 10px; border-radius: var(--radius-pill); background: var(--bg-elevated); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .admin-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Centralized Operations (Demo)</div>
+          <h1 class="section-title">Administrator Dashboard</h1>
+        </div>
+        <a href="stores.html" class="btn btn-outline btn-sm">Store Network Queue</a>
+      </div>
+
+      <div class="kpis" id="admin-kpis">
+        <div class="kpi"><div style="font-size:0.78rem;color:var(--text-muted);">GMV (Demo)</div><div class="kpi-val">₹18.4L</div></div>
+        <div class="kpi"><div style="font-size:0.78rem;color:var(--text-muted);">Active Stores</div><div class="kpi-val" id="kpi-stores">4</div></div>
+        <div class="kpi"><div style="font-size:0.78rem;color:var(--text-muted);">Orders</div><div class="kpi-val" id="kpi-orders">142</div></div>
+        <div class="kpi"><div style="font-size:0.78rem;color:var(--text-muted);">Commission</div><div class="kpi-val">8.5%</div></div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="box">
+          <h2 style="font-family:var(--font-display);">Revenue & Store Analytics</h2>
+          <div id="admin-analytics-bars" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </section>
+        <section class="box">
+          <h2 style="font-family:var(--font-display);">Pending Store Approvals</h2>
+          <div id="admin-store-queue" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('admin');
+    const storeState = readStorage(CSS_KEYS.stores, { approved: SEED_STORES, pending: [] });
+    const orders = readStorage('css_orders_v1', []);
+    document.getElementById('kpi-stores').textContent = (storeState.approved || SEED_STORES).length;
+    document.getElementById('kpi-orders').textContent = 142 + orders.length;
+
+    const bars = [
+      { label: 'Kochi Sole Vault', pct: 92 },
+      { label: 'SoleCraft Mumbai', pct: 84 },
+      { label: 'Capital Kicks', pct: 78 },
+      { label: 'Indiranagar Laces', pct: 71 }
+    ];
+    document.getElementById('admin-analytics-bars').innerHTML = bars.map(b => `
+      <div class="bar-row">
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${b.label}</span><span style="color:var(--accent);">${b.pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;"></div></div>
+      </div>
+    `).join('');
+
+    const queue = storeState.pending || [];
+    document.getElementById('admin-store-queue').innerHTML = queue.length
+      ? queue.map(p => `<div style="padding:12px;border-radius:var(--radius-sm);background:var(--bg-elevated);border:1px solid var(--border-dark);"><strong>${p.name}</strong> • ${p.city}</div>`).join('')
+      : `<p style="color:var(--text-muted);font-size:0.9rem;">No pending store approvals. Add one from <a href="stores.html" style="color:var(--accent);">Stores</a>.</p>`;
+  </script>
+</body>
+</html>

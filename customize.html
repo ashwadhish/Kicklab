@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Sneaker Design Studio — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .preview-stage {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(213, 255, 56, 0.14), transparent 55%),
+        var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: sticky;
+      top: 100px;
+    }
+    .stage-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chip.active, .chip:hover {
+      border-color: var(--accent);
+      color: var(--text-dark);
+      background: var(--accent);
+    }
+    .canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      background: #141414;
+      border: 1px solid var(--border-dark);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .canvas-wrap svg {
+      width: 92%;
+      height: auto;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .controls-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .control-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .select, .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+    }
+    .swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+    }
+    .price-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .saved-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (max-width: 1024px) {
+      .studio-layout { grid-template-columns: 1fr; }
+      .preview-stage { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Interactive 2D Layered Studio (3D Fallback Ready)</div>
+          <h1 class="section-title">Custom Sneaker Design Studio</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:440px;">
+          Customize upper, sole, laces, tongue, heel, logo, side panels, inner lining, materials, patterns, and initials with live pricing.
+        </p>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Preview Stage -->
+        <section class="preview-stage" aria-label="Sneaker preview stage">
+          <div class="stage-topbar">
+            <div class="chip-row" id="angle-chips">
+              <button class="chip active" data-angle="side">Side Profile</button>
+              <button class="chip" data-angle="flip">Mirror View</button>
+              <button class="chip" data-angle="tilt">Dynamic Tilt</button>
+            </div>
+            <div class="chip-row" id="zoom-chips">
+              <button class="chip" data-zoom="0.9">0.9x</button>
+              <button class="chip active" data-zoom="1">1.0x</button>
+              <button class="chip" data-zoom="1.15">1.15x</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="studio-canvas">
+            <svg id="sneaker-svg" viewBox="0 0 800 440" role="img" aria-label="Customizable sneaker illustration">
+              <defs>
+                <pattern id="pat-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                </pattern>
+                <pattern id="pat-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(213,255,56,0.32)" stroke-width="4"/>
+                </pattern>
+                <pattern id="pat-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="5" cy="5" r="2.2" fill="rgba(255,255,255,0.25)"/>
+                </pattern>
+              </defs>
+
+              <!-- Shadow -->
+              <ellipse cx="405" cy="378" rx="285" ry="18" fill="rgba(0,0,0,0.55)" />
+
+              <!-- Lining -->
+              <path id="part-lining" d="M235 235 L335 125 L485 135 L520 225 Z" fill="#2A2A2A" />
+
+              <!-- Sole -->
+              <path id="part-sole" d="M108 328 Q108 362 155 364 L645 364 Q696 362 698 324 L678 296 L138 296 Z" fill="#F5F3EF" stroke="#0b0b0b" stroke-width="3" />
+
+              <!-- Upper -->
+              <path id="part-upper" d="M138 298 L168 232 L248 214 L336 126 L486 136 L552 224 L668 264 L682 304 L138 304 Z" fill="#101010" stroke="#2c2c2c" stroke-width="3" />
+
+              <!-- Decorative Pattern Overlay -->
+              <path id="part-pattern" d="M138 298 L168 232 L248 214 L336 126 L486 136 L552 224 L668 264 L682 304 L138 304 Z" fill="none" opacity="0.7" />
+
+              <!-- Side Panel -->
+              <path id="part-panel" d="M245 286 L345 195 L535 224 L592 292 L245 292 Z" fill="#262626" opacity="0.92" />
+
+              <!-- Heel -->
+              <path id="part-heel" d="M510 138 L576 155 L678 265 L676 306 L582 306 L532 220 Z" fill="#B8B8B8" />
+
+              <!-- Tongue -->
+              <path id="part-tongue" d="M322 128 L402 104 L468 158 L412 204 L334 185 Z" fill="#1D1D1D" />
+
+              <!-- Laces -->
+              <g id="part-laces" stroke="#D5FF38" stroke-width="11" stroke-linecap="round">
+                <line x1="358" y1="158" x2="418" y2="146" />
+                <line x1="378" y1="184" x2="442" y2="170" />
+                <line x1="402" y1="210" x2="468" y2="196" />
+              </g>
+
+              <!-- Logo Swoosh/Bolt -->
+              <path id="part-logo" d="M242 276 Q395 256 592 214 Q455 292 242 304 Z" fill="#D5FF38" />
+
+              <!-- Uploaded Graphic Badge -->
+              <image id="part-graphic" x="556" y="218" width="68" height="68" preserveAspectRatio="xMidYMid slice" style="display:none;" />
+
+              <!-- Custom Initials / Text -->
+              <text id="part-text" x="615" y="286" fill="#D5FF38" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" text-anchor="middle">CSS-01</text>
+            </svg>
+          </div>
+
+          <div class="stage-actions">
+            <button class="btn btn-outline btn-sm" id="undo-btn">Undo</button>
+            <button class="btn btn-outline btn-sm" id="reset-btn">Reset</button>
+            <button class="btn btn-outline btn-sm" id="save-design-btn">Save Design</button>
+            <button class="btn btn-outline btn-sm" id="download-btn">Download PNG</button>
+            <button class="btn btn-primary btn-sm" id="add-custom-cart-btn" style="margin-left:auto;">Add Custom Pair to Cart</button>
+          </div>
+        </section>
+
+        <!-- Controls Panel -->
+        <aside class="controls-panel">
+          <div class="price-box">
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Total Custom Price</div>
+              <div id="studio-model-label" style="font-weight:600;font-size:0.95rem;">Apex Volt Silhouette</div>
+            </div>
+            <div id="studio-price" style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--accent);">₹12,999</div>
+          </div>
+
+          <div class="control-group">
+            <label for="model-select">Sneaker Model</label>
+            <select class="select" id="model-select">
+              <option value="Apex Volt Silhouette|12999">Apex Volt Silhouette — ₹12,999</option>
+              <option value="AeroStreet Court Low|10999">AeroStreet Court Low — ₹10,999</option>
+              <option value="Monolith High Studio|15499">Monolith High Studio — ₹15,499</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="part-select">Component to Color</label>
+            <select class="select" id="part-select">
+              <option value="upper">Shoe Upper</option>
+              <option value="sole">Sole</option>
+              <option value="laces">Laces</option>
+              <option value="tongue">Tongue</option>
+              <option value="heel">Heel</option>
+              <option value="logo">Logo</option>
+              <option value="panel">Side Panels</option>
+              <option value="lining">Inner Lining</option>
+            </select>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+              <input type="color" id="color-picker" value="#101010" style="width:52px;height:40px;border:none;background:none;cursor:pointer;" />
+              <span id="color-hex" style="font-size:0.85rem;color:var(--text-muted);">#101010</span>
+            </div>
+            <div class="swatches" id="preset-swatches"></div>
+          </div>
+
+          <div class="control-group">
+            <label for="material-select">Material (+₹1,200 for Suede/Leather)</label>
+            <select class="select" id="material-select">
+              <option value="Leather|1200">Premium Leather</option>
+              <option value="Suede|1200">Italian Suede</option>
+              <option value="Mesh|0">Breathable Mesh</option>
+              <option value="Canvas|0">Heavyweight Canvas</option>
+              <option value="Synthetic|0">Synthetic Tech</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="pattern-select">Decorative Pattern (+₹799)</label>
+            <select class="select" id="pattern-select">
+              <option value="none|0">None</option>
+              <option value="grid|799">Tech Grid</option>
+              <option value="stripes|799">Diagonal Stripes</option>
+              <option value="dots|799">Micro Dots</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="custom-text">Initials / Custom Text (+₹499)</label>
+            <input class="input" id="custom-text" maxlength="10" value="CSS-01" placeholder="e.g. AJ, STUDIO" />
+          </div>
+
+          <div class="control-group">
+            <label for="graphic-upload">Upload Graphic Patch (+₹999)</label>
+            <input class="input" id="graphic-upload" type="file" accept="image/*" />
+          </div>
+        </aside>
+      </div>
+
+      <!-- Saved Designs -->
+      <section style="margin-top:64px;">
+        <h2 class="section-title" style="font-size:1.8rem;">Saved Custom Designs</h2>
+        <div class="saved-grid" id="saved-designs-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('customize');
+
+    const PALETTE = ['#101010', '#F5F3EF', '#D5FF38', '#B8B8B8', '#FF3B30', '#0A84FF', '#FF9F0A', '#7C3AED'];
+    const DEFAULT_STATE = {
+      modelName: 'Apex Volt Silhouette',
+      basePrice: 12999,
+      colors: {
+        upper: '#101010',
+        sole: '#F5F3EF',
+        laces: '#D5FF38',
+        tongue: '#1D1D1D',
+        heel: '#B8B8B8',
+        logo: '#D5FF38',
+        panel: '#262626',
+        lining: '#2A2A2A'
+      },
+      material: 'Leather',
+      materialFee: 1200,
+      pattern: 'none',
+      patternFee: 0,
+      text: 'CSS-01',
+      graphicDataUrl: '',
+      angle: 'side',
+      zoom: 1
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    const history = [];
+
+    function pushHistory() {
+      history.push(JSON.stringify(state));
+      if (history.length > 25) history.shift();
+    }
+
+    function computeTotal() {
+      const textFee = state.text.trim() ? 499 : 0;
+      const graphicFee = state.graphicDataUrl ? 999 : 0;
+      return state.basePrice + state.materialFee + state.patternFee + textFee + graphicFee;
+    }
+
+    function renderStudio() {
+      Object.entries(state.colors).forEach(([part, hex]) => {
+        const el = document.getElementById(`part-${part}`);
+        if (!el) return;
+        if (part === 'laces') el.setAttribute('stroke', hex);
+        else el.setAttribute('fill', hex);
+      });
+
+      const patEl = document.getElementById('part-pattern');
+      patEl.setAttribute('fill', state.pattern === 'none' ? 'none' : `url(#pat-${state.pattern})`);
+
+      const textEl = document.getElementById('part-text');
+      textEl.textContent = state.text.trim() || '';
+
+      const imgEl = document.getElementById('part-graphic');
+      if (state.graphicDataUrl) {
+        imgEl.setAttribute('href', state.graphicDataUrl);
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+
+      const svg = document.getElementById('sneaker-svg');
+      const flip = state.angle === 'flip' ? 'scale(-1, 1)' : 'scale(1, 1)';
+      const tilt = state.angle === 'tilt' ? 'rotate(-7deg)' : 'rotate(0deg)';
+      svg.style.transform = `${flip} ${tilt} scale(${state.zoom})`;
+
+      const activePart = document.getElementById('part-select').value;
+      const activeHex = state.colors[activePart] || '#101010';
+      document.getElementById('color-picker').value = activeHex;
+      document.getElementById('color-hex').textContent = activeHex.toUpperCase();
+
+      document.getElementById('studio-model-label').textContent = `${state.modelName} • ${state.material}`;
+      document.getElementById('studio-price').textContent = formatINR(computeTotal());
+    }
+
+    function renderSavedDesigns() {
+      const list = readStorage(CSS_KEYS.designs, []);
+      const grid = document.getElementById('saved-designs-grid');
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">No saved builds yet. Click "Save Design" to store a pair locally.</p>`;
+        return;
+      }
+      grid.innerHTML = list.map((d, idx) => `
+        <div class="saved-card">
+          <div>
+            <div style="font-weight:700;">${d.modelName}</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${d.material} • "${d.text || 'No text'}" • ${formatINR(d.price)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadSavedDesign(${idx})">Load</button>
+        </div>
+      `).join('');
+    }
+
+    window.loadSavedDesign = (idx) => {
+      const list = readStorage(CSS_KEYS.designs, []);
+      if (!list[idx]) return;
+      pushHistory();
+      state = { ...structuredClone(DEFAULT_STATE), ...list[idx].state };
+      renderStudio();
+      showToast('Loaded saved sneaker design');
+    };
+
+    // Swatches
+    const swatchWrap = document.getElementById('preset-swatches');
+    PALETTE.forEach(hex => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch';
+      btn.style.background = hex;
+      btn.title = hex;
+      btn.addEventListener('click', () => {
+        pushHistory();
+        const part = document.getElementById('part-select').value;
+        state.colors[part] = hex;
+        renderStudio();
+      });
+      swatchWrap.appendChild(btn);
+    });
+
+    document.getElementById('color-picker').addEventListener('input', (e) => {
+      pushHistory();
+      const part = document.getElementById('part-select').value;
+      state.colors[part] = e.target.value;
+      renderStudio();
+    });
+
+    document.getElementById('part-select').addEventListener('change', renderStudio);
+
+    document.getElementById('model-select').addEventListener('change', (e) => {
+      pushHistory();
+      const [name, price] = e.target.value.split('|');
+      state.modelName = name;
+      state.basePrice = Number(price);
+      renderStudio();
+    });
+
+    document.getElementById('material-select').addEventListener('change', (e) => {
+      pushHistory();
+      const [mat, fee] = e.target.value.split('|');
+      state.material = mat;
+      state.materialFee = Number(fee);
+      renderStudio();
+    });
+
+    document.getElementById('pattern-select').addEventListener('change', (e) => {
+      pushHistory();
+      const [pat, fee] = e.target.value.split('|');
+      state.pattern = pat;
+      state.patternFee = Number(fee);
+      renderStudio();
+    });
+
+    document.getElementById('custom-text').addEventListener('input', (e) => {
+      pushHistory();
+      state.text = e.target.value;
+      renderStudio();
+    });
+
+    document.getElementById('graphic-upload').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pushHistory();
+        state.graphicDataUrl = String(reader.result || '');
+        renderStudio();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('#angle-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#angle-chips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.angle = btn.dataset.angle;
+        renderStudio();
+      });
+    });
+
+    document.querySelectorAll('#zoom-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#zoom-chips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.zoom = Number(btn.dataset.zoom);
+        renderStudio();
+      });
+    });
+
+    document.getElementById('undo-btn').addEventListener('click', () => {
+      const prev = history.pop();
+      if (!prev) return showToast('Nothing to undo');
+      state = JSON.parse(prev);
+      renderStudio();
+      showToast('Undid last change');
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      pushHistory();
+      state = structuredClone(DEFAULT_STATE);
+      document.getElementById('custom-text').value = state.text;
+      renderStudio();
+      showToast('Reset to studio default');
+    });
+
+    document.getElementById('save-design-btn').addEventListener('click', () => {
+      const list = readStorage(CSS_KEYS.designs, []);
+      list.unshift({
+        id: 'cfg-' + Date.now(),
+        modelName: state.modelName,
+        material: state.material,
+        text: state.text,
+        price: computeTotal(),
+        state: structuredClone(state)
+      });
+      writeStorage(CSS_KEYS.designs, list.slice(0, 12));
+      renderSavedDesigns();
+      showToast('Design saved to your studio vault');
+    });
+
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const svg = document.getElementById('sneaker-svg');
+      const xml = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 660;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#101010';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = 'custom-sneaker-preview.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Downloaded PNG preview');
+      };
+      img.src = url;
+    });
+
+    document.getElementById('add-custom-cart-btn').addEventListener('click', () => {
+      const cart = getCart();
+      const customItem = {
+        id: 'custom-' + Date.now(),
+        name: `${state.modelName} (Custom)`,
+        brand: 'CSS Studio',
+        category: 'Custom',
+        price: computeTotal(),
+        mrp: computeTotal() + 1500,
+        rating: 5.0,
+        store: 'Custom Sneaker Studio',
+        city: 'Kochi',
+        size: 'UK 9',
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
+        customMeta: `${state.material} • ${state.text || 'No text'}`
+      };
+      cart.push(customItem);
+      writeStorage(CSS_KEYS.cart, cart);
+      updateBadges();
+      renderCartDrawer();
+      showToast('Added custom sneaker to cart');
+    });
+
+    renderStudio();
+    renderSavedDesigns();
+  </script>
+</body>
+</html>

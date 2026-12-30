@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Support — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+    }
+    .faq-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      list-style: none;
+    }
+    .faq-item p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 960px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Concierge & Support</div>
+          <h1 class="section-title">Contact Custom Sneaker Studio</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:420px;">
+          Questions about custom orders, store onboarding, payments, returns, or delivery timelines? Reach our team below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="panel" id="contact-form">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;">Send a Message</h2>
+          <input class="field" name="name" required placeholder="Your Full Name" />
+          <input class="field" name="email" type="email" required placeholder="Email Address" />
+          <input class="field" name="subject" required placeholder="Subject (Order, Custom Studio, Store Registration)" />
+          <textarea class="field" name="message" rows="5" required placeholder="How can we help you?"></textarea>
+          <button class="btn btn-primary" type="submit">Submit Enquiry</button>
+          <div id="contact-status" style="font-size:0.86rem;color:var(--accent);"></div>
+        </form>
+
+        <aside class="panel" id="support-channels">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;">Direct Channels</h2>
+          <div style="font-size:0.9rem;color:var(--text-muted);display:flex;flex-direction:column;gap:10px;">
+            <div><strong style="color:var(--text-light);">Support Email:</strong> support@customsneakerstudio.example</div>
+            <div><strong style="color:var(--text-light);">Phone / WhatsApp:</strong> +91 484 555 0140 (Mon–Sat, 10 AM – 7 PM IST)</div>
+            <div><strong style="color:var(--text-light);">Socials:</strong> Instagram • Facebook • YouTube</div>
+          </div>
+          <a href="locations.html" class="btn btn-outline btn-sm" style="margin-top:8px;">Find Nearby Store</a>
+        </aside>
+      </div>
+
+      <section style="margin-top:64px;">
+        <h2 class="section-title" style="font-size:1.8rem;margin-bottom:20px;">Frequently Asked Questions</h2>
+        <div id="faq-list" style="display:flex;flex-direction:column;gap:12px;">
+          <details class="faq-item" open>
+            <summary>How do I customize sneakers in the studio?</summary>
+            <p>Open Customize, pick a silhouette, select individual panels (upper, sole, laces, heel, logo), apply materials or patterns, add initials, and add directly to your cart.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I purchase sneakers from multiple stores?</summary>
+            <p>Browse Explore Collection, compare store prices and delivery estimates, add items to your unified cart, and complete checkout.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I register a sneaker store?</summary>
+            <p>Go to Stores, complete the partner onboarding form with verification details, and wait for admin approval before your storefront goes live.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments, delivery, and returns work?</summary>
+            <p>We support UPI, cards, net banking, wallets, and eligible COD flows (simulated in this static demo). Orders include 7-status tracking and return/refund requests from your account.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('contact');
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      document.getElementById('contact-status').textContent = `Logged enquiry from ${fd.get('name')} (demo confirmation).`;
+      e.target.reset();
+      showToast('Message received by support');
+    });
+  </script>
+</body>
+</html>

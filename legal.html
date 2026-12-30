@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policies & Legal — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .legal-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .legal-panel { display: none; background: var(--bg-secondary); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 28px; line-height: 1.7; color: var(--text-muted); }
+    .legal-panel.active { display: block; }
+    .legal-panel h2 { font-family: var(--font-display); color: var(--text-light); margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Documentation</div>
+          <h1 class="section-title">Policies, Returns & Legal</h1>
+        </div>
+      </div>
+
+      <div class="legal-tabs" id="legal-tabs">
+        <button class="btn btn-primary btn-sm" data-panel="returns-panel" type="button">Returns & Refunds</button>
+        <button class="btn btn-outline btn-sm" data-panel="privacy-panel" type="button">Privacy Policy</button>
+        <button class="btn btn-outline btn-sm" data-panel="terms-panel" type="button">Terms & Conditions</button>
+      </div>
+
+      <section class="legal-panel active" id="returns-panel">
+        <h2>Returns & Refunds</h2>
+        <p>Unworn marketplace pairs from registered stores are eligible for size exchange or return within 7 days of delivery. Personalized custom builds with names, graphics, or dye work are final sale unless defective upon arrival.</p>
+      </section>
+      <section class="legal-panel" id="privacy-panel">
+        <h2>Privacy Policy</h2>
+        <p>This static demo stores cart, wishlist, saved designs, store queues, and mock account sessions locally in your browser via <code>localStorage</code>. In production, raw card numbers are never stored; payments are tokenized through Razorpay.</p>
+      </section>
+      <section class="legal-panel" id="terms-panel">
+        <h2>Terms & Conditions</h2>
+        <p>Partner sneaker boutiques retain ownership of their inventory and fulfillment SLA. Platform administrators verify business registrations prior to storefront activation.</p>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('about');
+    document.querySelectorAll('#legal-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#legal-tabs button').forEach(b => { b.className = 'btn btn-outline btn-sm'; });
+        btn.className = 'btn btn-primary btn-sm';
+        document.querySelectorAll('.legal-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(btn.dataset.panel).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

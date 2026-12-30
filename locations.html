@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Locator — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .locator-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .field {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-secondary);
+      color: var(--text-light);
+    }
+    .locator-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .map-stage {
+      position: relative;
+      min-height: 460px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 60% 40%, rgba(213, 255, 56, 0.14), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 44px),
+        #141414;
+    }
+    .pin-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent);
+      background: #101010;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .pin-btn.active, .pin-btn:hover {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+    .store-card-info {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(16, 16, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .locator-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .list-row {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    .list-row.active, .list-row:hover {
+      border-color: var(--accent);
+    }
+    @media (max-width: 960px) {
+      .locator-controls, .locator-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Interactive Store Locator</div>
+          <h1 class="section-title">Find Sneaker Stores Near You</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:420px;">
+          Interactive map pins & list view (Google Maps API-ready placeholder). Search by city, PIN code, or click any marker.
+        </p>
+      </div>
+
+      <div class="locator-controls">
+        <input id="locator-search" class="field" type="search" placeholder="Find sneaker stores near you..." />
+        <select id="locator-city" class="field">
+          <option value="all">All Cities</option>
+          <option value="Kochi">Kochi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="New Delhi">New Delhi</option>
+        </select>
+        <input id="locator-pin" class="field" type="text" placeholder="PIN code (e.g. 682001)" />
+        <button id="locator-reset" class="btn btn-outline" type="button">Reset</button>
+      </div>
+
+      <div class="locator-grid">
+        <div class="map-stage" id="locator-map-stage">
+          <div id="map-pins"></div>
+          <div class="store-card-info" id="store-detail-card"></div>
+        </div>
+        <div class="locator-list" id="locator-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('locations');
+
+    const LOCATIONS = [
+      { id: 'loc-1', name: 'Kochi Sole Vault', city: 'Kochi', pin: '682001', address: 'MG Road, Ernakulam, Kochi', phone: '+91 484 555 0192', rating: 4.9, hours: '10:00 AM – 9:30 PM', x: 34, y: 74, image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=600&q=80' },
+      { id: 'loc-2', name: 'SoleCraft Mumbai', city: 'Mumbai', pin: '400050', address: 'Linking Road, Bandra West, Mumbai', phone: '+91 22 5550 1144', rating: 4.8, hours: '11:00 AM – 10:00 PM', x: 26, y: 48, image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=600&q=80' },
+      { id: 'loc-3', name: 'Indiranagar Laces', city: 'Bengaluru', pin: '560038', address: '100 Feet Road, Indiranagar, Bengaluru', phone: '+91 80 5550 8821', rating: 4.8, hours: '10:30 AM – 9:00 PM', x: 46, y: 63, image: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=600&q=80' },
+      { id: 'loc-4', name: 'Capital Kicks', city: 'New Delhi', pin: '110001', address: 'Inner Circle, Connaught Place, Delhi', phone: '+91 11 5550 3319', rating: 4.9, hours: '10:00 AM – 9:00 PM', x: 48, y: 24, image: 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    let selectedId = LOCATIONS[0].id;
+
+    function filteredLocations() {
+      const q = document.getElementById('locator-search').value.trim().toLowerCase();
+      const city = document.getElementById('locator-city').value;
+      const pin = document.getElementById('locator-pin').value.trim();
+      return LOCATIONS.filter(l =>
+        (!q || l.name.toLowerCase().includes(q) || l.address.toLowerCase().includes(q) || l.city.toLowerCase().includes(q)) &&
+        (city === 'all' || l.city === city) &&
+        (!pin || l.pin.startsWith(pin))
+      );
+    }
+
+    function renderLocator() {
+      const list = filteredLocations();
+      if (list.length && !list.some(l => l.id === selectedId)) selectedId = list[0].id;
+      const active = list.find(l => l.id === selectedId) || list[0];
+
+      document.getElementById('map-pins').innerHTML = list.map(l => `
+        <button class="pin-btn ${l.id === selectedId ? 'active' : ''}" style="left:${l.x}%;top:${l.y}%;" onclick="selectStore('${l.id}')">
+          ${l.city}
+        </button>
+      `).join('');
+
+      document.getElementById('locator-list').innerHTML = list.length
+        ? list.map(l => `
+            <div class="list-row ${l.id === selectedId ? 'active' : ''}" onclick="selectStore('${l.id}')">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);">
+                <span>PIN ${l.pin}</span>
+                <span>★ ${l.rating}</span>
+              </div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin:4px 0;">${l.name}</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">${l.address}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">${l.hours} • ${l.phone}</div>
+            </div>
+          `).join('')
+        : `<div class="list-row">No stores match your search.</div>`;
+
+      const card = document.getElementById('store-detail-card');
+      if (!active) {
+        card.innerHTML = `<p style="color:var(--text-muted);">Select a store to view directions.</p>`;
+        return;
+      }
+      card.innerHTML = `
+        <img src="${active.image}" alt="${active.name}" style="width:92px;height:72px;border-radius:var(--radius-sm);" />
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:0.75rem;color:var(--accent);font-weight:700;">★ ${active.rating} • ${active.hours}</div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;">${active.name}</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">${active.address} • ${active.phone}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="stores.html" class="btn btn-outline btn-sm">View Store</a>
+          <a href="https://maps.google.com/?q=${encodeURIComponent(active.address)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Get Directions</a>
+        </div>
+      `;
+    }
+
+    window.selectStore = (id) => {
+      selectedId = id;
+      renderLocator();
+    };
+
+    ['locator-search', 'locator-city', 'locator-pin'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderLocator);
+    });
+    document.getElementById('locator-reset').addEventListener('click', () => {
+      document.getElementById('locator-search').value = '';
+      document.getElementById('locator-city').value = 'all';
+      document.getElementById('locator-pin').value = '';
+      renderLocator();
+    });
+
+    renderLocator();
+  </script>
+</body>
+</html>

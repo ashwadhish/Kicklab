@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Methods & Transactions — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .methods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .method-card { background: var(--bg-secondary); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 20px; }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden; }
+    th, td { padding: 14px; border-bottom: 1px solid var(--border-dark); text-align: left; font-size: 0.88rem; }
+    @media (max-width: 900px) { .methods-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" id="gateway-mode-banner">Demo Mode • Razorpay Ready</div>
+          <h1 class="section-title">Payment Methods</h1>
+        </div>
+        <a href="checkout.html" class="btn btn-primary btn-sm">Go to Checkout</a>
+      </div>
+
+      <div class="methods-grid" id="payment-methods-grid">
+        <div class="method-card"><h3 style="font-family:var(--font-display);">UPI / GPay / PhonePe</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Instant QR & VPA verification via gateway.</p></div>
+        <div class="method-card"><h3 style="font-family:var(--font-display);">Cards (Tokenized)</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Visa, Mastercard & RuPay; raw PAN never stored.</p></div>
+        <div class="method-card"><h3 style="font-family:var(--font-display);">Net Banking & Wallets</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Major Indian banks & digital wallets.</p></div>
+        <div class="method-card"><h3 style="font-family:var(--font-display);">Cash on Delivery</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Available on eligible PIN codes & drops.</p></div>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:14px;">Recent Demo Transactions</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Method</th><th>Status</th><th>Amount</th></tr></thead>
+          <tbody id="transactions-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('shop');
+    const savedOrders = readStorage('css_orders_v1', []);
+    const rows = savedOrders.length ? savedOrders : [
+      { id: 'CSS-9041', customer: 'Demo Member', method: 'UPI / GPay', status: 'Demo Settled', total: 11999 }
+    ];
+    document.getElementById('transactions-tbody').innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.id}</td>
+        <td>${r.customer || 'Member'}</td>
+        <td>${r.method || 'UPI'}</td>
+        <td style="color:var(--accent);">${r.status || 'Demo Settled'}</td>
+        <td>${formatINR(r.total)}</td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>

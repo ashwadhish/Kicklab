@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Store Network — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .stores-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .store-directory {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .vendor-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .vendor-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+    }
+    .panel-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+      font-size: 0.88rem;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    .approval-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 1024px) {
+      .stores-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .store-directory, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Multi-Vendor Marketplace</div>
+          <h1 class="section-title">OUR STORE NETWORK</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:440px;">
+          Verified independent sneaker boutiques connected to one centralized catalog. Register your shop, simulate admin approval, and manage vendor inventory.
+        </p>
+      </div>
+
+      <div class="stores-layout">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:16px;">Approved Digital Storefronts</h2>
+          <div class="store-directory" id="store-network-grid"></div>
+
+          <!-- Shop Owner Dashboard Preview -->
+          <section class="panel-box" id="vendor-dashboard" style="margin-top:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div class="eyebrow" style="margin-bottom:4px;">Shop Owner Workspace (Demo)</div>
+                <h3 style="font-family:var(--font-display);font-size:1.2rem;">Quick Inventory & Order Actions</h3>
+              </div>
+              <span style="font-size:0.82rem;color:var(--accent);font-weight:700;">Pending Orders: 4 • GMV: ₹4,82,000</span>
+            </div>
+            <form class="form-grid" id="vendor-product-form">
+              <input class="field" name="title" required placeholder="New Sneaker Name" />
+              <input class="field" name="price" type="number" min="1000" required placeholder="Price (INR)" />
+              <input class="field" name="stock" type="number" min="1" required placeholder="Stock Pairs" />
+              <button class="btn btn-primary btn-sm" type="submit">Publish to Store</button>
+            </form>
+            <div id="vendor-listings" style="display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--text-muted);"></div>
+          </section>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:24px;">
+          <!-- Shop Registration Form -->
+          <form class="panel-box" id="store-register-form">
+            <div class="eyebrow" style="margin-bottom:2px;">Partner Onboarding</div>
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Register Your Sneaker Store</h2>
+            <div class="form-grid">
+              <input class="field" name="name" required placeholder="Shop Name" />
+              <input class="field" name="owner" required placeholder="Owner Name" />
+              <input class="field" name="email" type="email" required placeholder="Business Email" />
+              <input class="field" name="phone" required placeholder="Phone Number" />
+              <input class="field full" name="address" required placeholder="Store Street Address" />
+              <input class="field" name="city" required placeholder="City" />
+              <input class="field" name="state" required placeholder="State" />
+              <input class="field" name="pin" pattern="[0-9]{6}" required placeholder="PIN Code (6 digits)" />
+              <input class="field" name="hours" placeholder="Hours (e.g. 10 AM – 9 PM)" />
+              <textarea class="field full" name="desc" rows="2" placeholder="Business description, specialties & verification note"></textarea>
+              <label class="field full" style="font-size:0.78rem;color:var(--text-muted);">
+                Logo / Verification Doc (simulated upload)
+                <input type="file" accept="image/*,.pdf" style="margin-top:6px;width:100%;" />
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Submit for Admin Approval</button>
+          </form>
+
+          <!-- Simulated Approval Queue -->
+          <div class="panel-box">
+            <h3 style="font-family:var(--font-display);font-size:1.1rem;">Verification Queue (Demo)</h3>
+            <div id="pending-approvals-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('stores');
+
+    function loadStoresState() {
+      const existing = readStorage(CSS_KEYS.stores, null);
+      if (existing) return existing;
+      const initial = {
+        approved: SEED_STORES.map(s => ({ ...s, status: 'Approved' })),
+        pending: [
+          { id: 'p-1', name: 'Calicut Kick Lab', city: 'Kozhikode, Kerala', owner: 'Rohan Nair', hours: '11 AM – 9 PM', count: 64, image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80' }
+        ],
+        listings: [
+          { name: 'Apex Volt Runner X', price: 11999, stock: 14 },
+          { name: 'Neon Pulse Custom 1', price: 12999, stock: 8 }
+        ]
+      };
+      writeStorage(CSS_KEYS.stores, initial);
+      return initial;
+    }
+
+    let storeState = loadStoresState();
+
+    function renderStoresPage() {
+      const grid = document.getElementById('store-network-grid');
+      grid.innerHTML = storeState.approved.map(st => `
+        <article class="vendor-card">
+          <img src="${st.image}" alt="${st.name}" loading="lazy" />
+          <div style="padding:18px;display:flex;flex-direction:column;gap:6px;flex:1;">
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--accent);font-weight:700;">
+              <span>VERIFIED STOREFRONT</span>
+              <span>★ ${st.rating || 4.8}</span>
+            </div>
+            <h3 style="font-family:var(--font-display);font-size:1.1rem;">${st.name}</h3>
+            <div style="font-size:0.84rem;color:var(--text-muted);">${st.city}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${st.hours || '10 AM – 9 PM'} • ${st.count || 50} SKUs</div>
+            <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px;">
+              <a href="shop.html" class="btn btn-outline btn-sm" style="flex:1;">Catalogue</a>
+              <a href="locations.html" class="btn btn-primary btn-sm" style="flex:1;">Locate</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const pendingBox = document.getElementById('pending-approvals-list');
+      pendingBox.innerHTML = storeState.pending.length
+        ? storeState.pending.map((p, idx) => `
+            <div class="approval-item">
+              <div>
+                <div style="font-weight:700;">${p.name}</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">${p.city} • ${p.owner}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary btn-sm" onclick="approveStore(${idx})">Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="rejectStore(${idx})">Reject</button>
+              </div>
+            </div>
+          `).join('')
+        : `<p style="color:var(--text-muted);font-size:0.86rem;">No pending registrations.</p>`;
+
+      document.getElementById('vendor-listings').innerHTML = storeState.listings.map(l => `
+        <div class="approval-item">
+          <span><strong>${l.name}</strong> • Stock: ${l.stock} pairs</span>
+          <span style="color:var(--accent);font-weight:700;">${formatINR(l.price)}</span>
+        </div>
+      `).join('');
+    }
+
+    window.approveStore = (idx) => {
+      const [item] = storeState.pending.splice(idx, 1);
+      if (item) storeState.approved.unshift({ ...item, rating: 4.8, status: 'Approved' });
+      writeStorage(CSS_KEYS.stores, storeState);
+      renderStoresPage();
+      showToast(`${item.name} approved and published`);
+    };
+
+    window.rejectStore = (idx) => {
+      const [item] = storeState.pending.splice(idx, 1);
+      writeStorage(CSS_KEYS.stores, storeState);
+      renderStoresPage();
+      showToast(`Rejected ${item?.name || 'application'}`);
+    };
+
+    document.getElementById('store-register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      storeState.pending.unshift({
+        id: 'p-' + Date.now(),
+        name: fd.get('name'),
+        owner: fd.get('owner'),
+        city: `${fd.get('city')}, ${fd.get('state')}`,
+        hours: fd.get('hours') || '10:00 AM – 9:00 PM',
+        count: 25,
+        image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80'
+      });
+      writeStorage(CSS_KEYS.stores, storeState);
+      e.target.reset();
+      renderStoresPage();
+      showToast('Store application queued for verification');
+    });
+
+    document.getElementById('vendor-product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      storeState.listings.unshift({
+        name: fd.get('title'),
+        price: Number(fd.get('price')),
+        stock: Number(fd.get('stock'))
+      });
+      writeStorage(CSS_KEYS.stores, storeState);
+      e.target.reset();
+      renderStoresPage();
+      showToast('Vendor listing added (demo)');
+    });
+
+    renderStoresPage();
+  </script>
+</body>
+</html>

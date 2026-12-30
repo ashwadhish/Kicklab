@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Payments — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .invoice-box {
+      display: none;
+      margin-top: 24px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    @media (max-width: 960px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Demo Checkout • Razorpay-Ready</div>
+          <h1 class="section-title">Checkout & Payment</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:420px;">
+          Simulated Indian payment flow (UPI, GPay, PhonePe, Cards, Net Banking, Wallets, COD). Raw card numbers are never stored.
+        </p>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="box" id="checkout-address-form">
+          <h2 style="font-family:var(--font-display);font-size:1.25rem;">1. Delivery Address & Speed</h2>
+          <div class="form-grid">
+            <input class="field" name="fullName" required placeholder="Recipient Name" />
+            <input class="field" name="phone" required placeholder="Phone Number" />
+            <input class="field" name="line" required placeholder="Street / House No." style="grid-column:1/-1;" />
+            <input class="field" name="city" required placeholder="City" />
+            <input class="field" name="pin" pattern="[0-9]{6}" required placeholder="PIN Code (6 digits)" />
+          </div>
+
+          <label style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">Delivery Method</label>
+          <select class="field" id="delivery-tier">
+            <option value="standard|199|3–5 business days">Standard Delivery (₹199 • 3–5 days)</option>
+            <option value="express|499|1–2 business days">Express Air Delivery (₹499 • 1–2 days)</option>
+          </select>
+
+          <h2 style="font-family:var(--font-display);font-size:1.25rem;margin-top:8px;">2. Payment Method (Demo)</h2>
+          <select class="field" id="payment-method">
+            <option value="UPI / GPay / PhonePe">UPI / Google Pay / PhonePe</option>
+            <option value="Debit / Credit Card (Tokenized)">Debit / Credit Card (Tokenized Demo)</option>
+            <option value="Net Banking">Net Banking</option>
+            <option value="Digital Wallet">Digital Wallet</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          </select>
+
+          <button class="btn btn-primary" id="confirm-order-btn" type="submit" style="margin-top:8px;">Confirm Demo Order</button>
+        </form>
+
+        <aside class="box">
+          <h2 style="font-family:var(--font-display);font-size:1.25rem;">Order Summary</h2>
+          <div id="checkout-items" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <input class="field" id="coupon-input" placeholder="Coupon (try CSS10)" />
+            <button class="btn btn-outline btn-sm" id="apply-coupon-btn" type="button">Apply</button>
+          </div>
+
+          <div class="summary-row"><span>Items Subtotal</span><span id="sum-sub">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="sum-ship">₹199</span></div>
+          <div class="summary-row"><span>Discount</span><span id="sum-disc">-₹0</span></div>
+          <div class="summary-row"><span>GST (18% est.)</span><span id="sum-tax">₹0</span></div>
+          <div class="summary-total"><span>Total</span><span id="sum-total">₹0</span></div>
+        </aside>
+      </div>
+
+      <section class="invoice-box" id="invoice-box">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="eyebrow">Demo Invoice</div>
+            <h2 id="inv-id" style="font-family:var(--font-display);"></h2>
+          </div>
+          <button class="btn btn-outline btn-sm" id="print-invoice-btn" type="button">Print / Save PDF</button>
+        </div>
+        <div id="inv-meta" style="margin-top:12px;color:var(--text-muted);font-size:0.9rem;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('shop');
+
+    let discountPct = 0;
+
+    function calcTotals() {
+      const cart = getCart();
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const [, shipCost] = document.getElementById('delivery-tier').value.split('|');
+      const ship = cart.length ? Number(shipCost) : 0;
+      const disc = Math.round(sub * discountPct);
+      const tax = Math.round((sub - disc) * 0.18);
+      const total = sub - disc + ship + tax;
+      return { cart, sub, ship, disc, tax, total };
+    }
+
+    function renderCheckout() {
+      const { cart, sub, ship, disc, tax, total } = calcTotals();
+      const wrap = document.getElementById('checkout-items');
+      wrap.innerHTML = cart.length
+        ? cart.map(i => `
+            <div class="drawer-item" style="align-items:center;">
+              <img src="${i.image}" alt="${i.name}" style="width:56px;height:56px;" />
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:0.9rem;">${i.name} × ${i.qty}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">${i.store} • ${i.customMeta || i.size}</div>
+              </div>
+              <strong style="color:var(--accent);">${formatINR(i.price * i.qty)}</strong>
+            </div>
+          `).join('')
+        : `<p style="color:var(--text-muted);">Cart is empty. <a href="shop.html" style="color:var(--accent);text-decoration:underline;">Add sneakers</a> first.</p>`;
+
+      document.getElementById('sum-sub').textContent = formatINR(sub);
+      document.getElementById('sum-ship').textContent = formatINR(ship);
+      document.getElementById('sum-disc').textContent = '-' + formatINR(disc);
+      document.getElementById('sum-tax').textContent = formatINR(tax);
+      document.getElementById('sum-total').textContent = formatINR(total);
+    }
+
+    document.getElementById('delivery-tier').addEventListener('change', renderCheckout);
+
+    document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (code === 'CSS10') {
+        discountPct = 0.1;
+        showToast('Applied CSS10 (10% off)');
+      } else {
+        discountPct = 0;
+        showToast('Invalid code — try CSS10');
+      }
+      renderCheckout();
+    });
+
+    document.getElementById('checkout-address-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { cart, total } = calcTotals();
+      if (!cart.length) return showToast('Your cart is empty');
+
+      const fd = new FormData(e.target);
+      const orderId = 'CSS-' + Math.floor(1000 + Math.random() * 9000);
+      const method = document.getElementById('payment-method').value;
+      const [, , eta] = document.getElementById('delivery-tier').value.split('|');
+
+      const orders = readStorage('css_orders_v1', []);
+      const record = {
+        id: orderId,
+        customer: fd.get('fullName'),
+        city: fd.get('city'),
+        pin: fd.get('pin'),
+        method,
+        eta,
+        total,
+        status: 'Order placed',
+        date: '30 Dec 2026'
+      };
+      orders.unshift(record);
+      writeStorage('css_orders_v1', orders);
+
+      const user = readStorage(CSS_KEYS.user, { name: fd.get('fullName'), email: 'guest@example.com', orders: [] });
+      user.orders = [{ id: orderId, item: cart.map(c => c.name).join(', '), store: 'Multi-Store', total, status: 'Order placed', date: '30 Dec 2026' }, ...(user.orders || [])];
+      writeStorage(CSS_KEYS.user, user);
+
+      writeStorage(CSS_KEYS.cart, []);
+      updateBadges();
+      renderCartDrawer();
+      renderCheckout();
+
+      const inv = document.getElementById('invoice-box');
+      inv.style.display = 'block';
+      document.getElementById('inv-id').textContent = `Invoice #${orderId} (DEMO PAID)`;
+      document.getElementById('inv-meta').innerHTML = `
+        <div><strong>Recipient:</strong> ${fd.get('fullName')} • ${fd.get('line')}, ${fd.get('city')} - ${fd.get('pin')}</div>
+        <div><strong>Payment:</strong> ${method} • <strong>Estimated Delivery:</strong> ${eta}</div>
+        <div><strong>Total Charged (Demo):</strong> ${formatINR(total)}</div>
+      `;
+      showToast(`Demo order ${orderId} confirmed`);
+    });
+
+    document.getElementById('print-invoice-btn').addEventListener('click', () => window.print());
+
+    renderCheckout();
+  </script>
+</body>
+</html>

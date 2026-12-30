@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile & Dashboard — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .account-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .profile-card, .panel-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .acc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 20px;
+    }
+    .acc-nav button {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .acc-nav button.active, .acc-nav button:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .tab-pane.active {
+      display: flex;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    .list-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .timeline {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .step-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border-dark);
+      color: var(--text-muted);
+    }
+    .step-pill.done {
+      background: var(--accent);
+      color: var(--text-dark);
+      border-color: var(--accent);
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .account-layout { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Customer Dashboard</div>
+          <h1 class="section-title">User Details & Account</h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="auth.html" class="btn btn-outline btn-sm">Switch / Sign In</a>
+          <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Logout</button>
+        </div>
+      </div>
+
+      <div class="account-layout">
+        <aside class="profile-card" id="profile-summary">
+          <div class="avatar" id="user-avatar">CS</div>
+          <h2 id="user-name" style="font-family:var(--font-display);font-size:1.3rem;">Guest Sneakerhead</h2>
+          <div id="user-email" style="font-size:0.86rem;color:var(--text-muted);margin-top:2px;">Not signed in</div>
+          <div id="user-phone" style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;"></div>
+          <div style="margin-top:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg-elevated);border:1px solid var(--border-dark);font-size:0.82rem;">
+            Rewards Balance: <strong id="user-points" style="color:var(--accent);">0 pts</strong>
+          </div>
+
+          <nav class="acc-nav" aria-label="Account sections">
+            <button class="active" data-acc-tab="profile" type="button">Personal Details</button>
+            <button data-acc-tab="addresses" type="button">Saved Addresses</button>
+            <button data-acc-tab="orders" type="button">Orders & Tracking</button>
+            <button data-acc-tab="wishlist" type="button">Wishlist</button>
+            <button data-acc-tab="designs" type="button">Saved Designs</button>
+            <button data-acc-tab="reviews" type="button">Reviews & Ratings</button>
+          </nav>
+        </aside>
+
+        <div>
+          <!-- Profile Details & Edit -->
+          <section class="panel-card tab-pane active" id="tab-profile">
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Personal Information & Settings</h2>
+            <form class="form-grid" id="profile-edit-form">
+              <input class="field" name="name" required placeholder="Full Name" />
+              <input class="field" name="email" type="email" required placeholder="Email" />
+              <input class="field" name="phone" required placeholder="Phone Number" />
+              <input class="field" name="preferredSize" placeholder="Preferred Size (e.g. UK 9)" />
+              <button class="btn btn-primary" type="submit" style="grid-column:1/-1;">Save Profile Changes</button>
+            </form>
+          </section>
+
+          <!-- Addresses -->
+          <section class="panel-card tab-pane" id="tab-addresses">
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Saved Delivery Addresses</h2>
+            <form class="form-grid" id="address-form">
+              <input class="field" name="label" required placeholder="Label (Home, Studio)" />
+              <input class="field" name="pin" pattern="[0-9]{6}" required placeholder="PIN Code" />
+              <input class="field" name="line" required placeholder="Street / Apartment" style="grid-column:1/-1;" />
+              <input class="field" name="city" required placeholder="City" />
+              <input class="field" name="state" required placeholder="State" />
+              <button class="btn btn-primary btn-sm" type="submit" style="grid-column:1/-1;">Add Address</button>
+            </form>
+            <div id="address-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+
+          <!-- Orders & Tracking -->
+          <section class="panel-card tab-pane" id="tab-orders">
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Previous Purchases & Order Tracking</h2>
+            <div id="orders-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </section>
+
+          <!-- Wishlist -->
+          <section class="panel-card tab-pane" id="tab-wishlist">
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Saved Wishlist</h2>
+            <div class="mini-grid" id="wishlist-tab-grid"></div>
+          </section>
+
+          <!-- Saved Custom Designs -->
+          <section class="panel-card tab-pane" id="tab-designs">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h2 style="font-family:var(--font-display);font-size:1.25rem;">Saved Custom Sneaker Designs</h2>
+              <a href="customize.html" class="btn btn-primary btn-sm">Open Studio</a>
+            </div>
+            <div class="mini-grid" id="designs-tab-grid"></div>
+          </section>
+
+          <!-- Reviews -->
+          <section class="panel-card tab-pane" id="tab-reviews">
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;">Your Reviews & Ratings</h2>
+            <form class="form-grid" id="reviews-form">
+              <input class="field" name="product" required placeholder="Sneaker Name" />
+              <select class="field" name="rating">
+                <option value="5">★★★★★ (5.0)</option>
+                <option value="4">★★★★☆ (4.0)</option>
+                <option value="3">★★★☆☆ (3.0)</option>
+              </select>
+              <textarea class="field" name="comment" rows="2" required placeholder="Share fit, comfort, or store feedback..." style="grid-column:1/-1;"></textarea>
+              <button class="btn btn-primary btn-sm" type="submit" style="grid-column:1/-1;">Post Review</button>
+            </form>
+            <div id="reviews-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('account');
+
+    const TRACK_STEPS = [
+      'Order placed', 'Order confirmed', 'Processing', 'Packed',
+      'Shipped', 'Out for delivery', 'Delivered'
+    ];
+
+    function ensureUser() {
+      const u = readStorage(CSS_KEYS.user, null);
+      if (u && u.email) return u;
+      const seed = {
+        loggedIn: false,
+        name: 'Guest Sneakerhead',
+        email: 'Not signed in',
+        phone: '',
+        preferredSize: 'UK 9',
+        points: 250,
+        addresses: [
+          { id: 'a-1', label: 'Home', line: 'MG Road, Kalady', city: 'Kochi', state: 'Kerala', pin: '683574' }
+        ],
+        orders: [
+          { id: 'CSS-9041', item: 'Apex Volt Runner X (UK 9)', store: 'Kochi Sole Vault', total: 11999, status: 'Shipped', date: '28 Dec 2026' }
+        ],
+        reviews: [
+          { product: 'Apex Volt Runner X', rating: 5, comment: 'Locked-in fit and clean neon accent.' }
+        ]
+      };
+      return seed;
+    }
+
+    let user = ensureUser();
+
+    function renderAccount() {
+      const initials = (user.name || 'CS').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-name').textContent = user.name || 'Guest Sneakerhead';
+      document.getElementById('user-email').textContent = user.loggedIn ? user.email : 'Guest session (Sign in to sync)';
+      document.getElementById('user-phone').textContent = user.phone || '';
+      document.getElementById('user-points').textContent = `${user.points ?? 0} pts`;
+
+      const pf = document.getElementById('profile-edit-form');
+      pf.name.value = user.name || '';
+      pf.email.value = user.loggedIn ? (user.email || '') : '';
+      pf.phone.value = user.phone || '';
+      pf.preferredSize.value = user.preferredSize || 'UK 9';
+
+      document.getElementById('address-list').innerHTML = (user.addresses || []).map((a, idx) => `
+        <div class="list-card">
+          <div>
+            <strong>${a.label}</strong> • ${a.line}, ${a.city}, ${a.state} — <strong>${a.pin}</strong>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="removeAddress(${idx})">Remove</button>
+        </div>
+      `).join('') || `<p style="color:var(--text-muted);">No saved addresses.</p>`;
+
+      document.getElementById('orders-list').innerHTML = (user.orders || []).map(o => {
+        const currentIdx = Math.max(0, TRACK_STEPS.indexOf(o.status));
+        return `
+          <div class="list-card" style="align-items:flex-start;">
+            <div style="width:100%;">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <strong>Order #${o.id} • ${o.item}</strong>
+                <span style="color:var(--accent);font-weight:700;">${formatINR(o.total)}</span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${o.store} • Placed ${o.date} • Status: ${o.status}</div>
+              <div class="timeline">
+                ${TRACK_STEPS.map((st, i) => `<span class="step-pill ${i <= currentIdx ? 'done' : ''}">${st}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const wishIds = getWishlist();
+      const wishItems = SEED_SNEAKERS.filter(s => wishIds.includes(s.id));
+      document.getElementById('wishlist-tab-grid').innerHTML = wishItems.length
+        ? wishItems.map(s => `
+            <div class="list-card" style="flex-direction:column;align-items:stretch;">
+              <img src="${s.image}" alt="${s.name}" style="width:100%;aspect-ratio:4/3;border-radius:var(--radius-sm);" />
+              <div style="font-weight:700;">${s.name}</div>
+              <div style="font-size:0.85rem;color:var(--accent);">${formatINR(s.price)}</div>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('${s.id}')">Add to Cart</button>
+            </div>
+          `).join('')
+        : `<p style="color:var(--text-muted);">No wishlisted sneakers yet.</p>`;
+
+      const designs = readStorage(CSS_KEYS.designs, []);
+      document.getElementById('designs-tab-grid').innerHTML = designs.length
+        ? designs.map(d => `
+            <div class="list-card" style="flex-direction:column;align-items:flex-start;">
+              <strong>${d.modelName}</strong>
+              <span style="font-size:0.8rem;color:var(--text-muted);">${d.material} • "${d.text || 'No text'}"</span>
+              <span style="color:var(--accent);font-weight:700;">${formatINR(d.price)}</span>
+            </div>
+          `).join('')
+        : `<p style="color:var(--text-muted);">No saved custom designs yet.</p>`;
+
+      document.getElementById('reviews-list').innerHTML = (user.reviews || []).map(r => `
+        <div class="list-card">
+          <div>
+            <strong>${r.product}</strong> • <span style="color:var(--accent);">★ ${r.rating}.0</span>
+            <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">${r.comment}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-acc-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-acc-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.accTab}`).classList.add('active');
+      });
+    });
+
+    document.getElementById('profile-edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      user = { ...user, loggedIn: true, name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), preferredSize: fd.get('preferredSize') };
+      writeStorage(CSS_KEYS.user, user);
+      renderAccount();
+      showToast('Profile details updated');
+    });
+
+    document.getElementById('address-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      user.addresses = user.addresses || [];
+      user.addresses.unshift({
+        id: 'a-' + Date.now(),
+        label: fd.get('label'),
+        line: fd.get('line'),
+        city: fd.get('city'),
+        state: fd.get('state'),
+        pin: fd.get('pin')
+      });
+      writeStorage(CSS_KEYS.user, user);
+      e.target.reset();
+      renderAccount();
+      showToast('Address saved');
+    });
+
+    window.removeAddress = (idx) => {
+      user.addresses.splice(idx, 1);
+      writeStorage(CSS_KEYS.user, user);
+      renderAccount();
+      showToast('Address removed');
+    };
+
+    document.getElementById('reviews-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      user.reviews = user.reviews || [];
+      user.reviews.unshift({ product: fd.get('product'), rating: Number(fd.get('rating')), comment: fd.get('comment') });
+      writeStorage(CSS_KEYS.user, user);
+      e.target.reset();
+      renderAccount();
+      showToast('Review added');
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      user.loggedIn = false;
+      writeStorage(CSS_KEYS.user, user);
+      showToast('Logged out (demo session)');
+      window.location.href = 'auth.html';
+    });
+
+    renderAccount();
+  </script>
+</body>
+</html>

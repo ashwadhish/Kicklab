@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Collection — CUSTOM SNEAKER STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .filter-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      position: sticky;
+      top: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      color: var(--text-light);
+      font-size: 0.88rem;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .compare-bar {
+      margin-top: 32px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      text-align: left;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+    @media (max-width: 1024px) {
+      .shop-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .shop-grid, .details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Multi-Vendor Marketplace</div>
+          <h1 class="section-title">Explore Collection</h1>
+        </div>
+        <p style="color:var(--text-muted);max-width:440px;">
+          Discover drops from independent sneaker boutiques, compare store prices, filter by fit & material, and add directly to your cart.
+        </p>
+      </div>
+
+      <div class="shop-layout">
+        <!-- Filters -->
+        <aside class="filter-panel" aria-label="Product filters">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="font-family:var(--font-display);font-size:1.05rem;">Filters</h2>
+            <button class="btn btn-outline btn-sm" id="reset-filters-btn" type="button">Reset</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-search">Keyword</label>
+            <input id="filter-search" class="field" type="search" placeholder="Model, store, drop..." />
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" class="field">
+              <option value="all">All Categories</option>
+              <option value="Running">Running</option>
+              <option value="Streetwear">Streetwear</option>
+              <option value="Limited">Limited-Edition</option>
+              <option value="Sports">Sports</option>
+              <option value="Casual">Casual</option>
+              <option value="Custom">Customized</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-brand">Brand</label>
+            <select id="filter-brand" class="field">
+              <option value="all">All Brands</option>
+              <option value="Nike">Nike</option>
+              <option value="Adidas">Adidas</option>
+              <option value="Jordan">Jordan</option>
+              <option value="New Balance">New Balance</option>
+              <option value="Puma">Puma</option>
+              <option value="Asics">Asics</option>
+              <option value="CSS Studio">CSS Studio</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-size">Size (UK)</label>
+            <select id="filter-size" class="field">
+              <option value="all">All Sizes</option>
+              <option value="UK 7">UK 7</option>
+              <option value="UK 8">UK 8</option>
+              <option value="UK 9">UK 9</option>
+              <option value="UK 10">UK 10</option>
+              <option value="UK 11">UK 11</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-color">Colorway</label>
+            <select id="filter-color" class="field">
+              <option value="all">All Colors</option>
+              <option value="Volt / Black">Volt / Black</option>
+              <option value="Off-White">Off-White</option>
+              <option value="Obsidian">Obsidian</option>
+              <option value="Slate / Lime">Slate / Lime</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-material">Material</label>
+            <select id="filter-material" class="field">
+              <option value="all">All Materials</option>
+              <option value="Mesh">Mesh</option>
+              <option value="Leather">Leather</option>
+              <option value="Suede">Suede</option>
+              <option value="Canvas">Canvas</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-city">Shop Location</label>
+            <select id="filter-city" class="field">
+              <option value="all">All Cities</option>
+              <option value="Kochi">Kochi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="New Delhi">New Delhi</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Hyderabad">Hyderabad</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-availability">Availability</label>
+            <select id="filter-availability" class="field">
+              <option value="all">All Stock</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-max-price">Max Price: <span id="max-price-label">₹20,000</span></label>
+            <input id="filter-max-price" type="range" min="5000" max="20000" step="500" value="20000" style="width:100%;accent-color:var(--accent);" />
+          </div>
+        </aside>
+
+        <!-- Catalog -->
+        <div>
+          <div class="toolbar">
+            <div id="results-count" style="font-size:0.9rem;color:var(--text-muted);">Showing sneakers</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label for="sort-select" style="font-size:0.82rem;color:var(--text-muted);">Sort:</label>
+              <select id="sort-select" class="field" style="width:auto;">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="name-asc">Name: A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="shop-grid" id="shop-grid"></div>
+
+          <!-- Multi-Store Price Comparison -->
+          <section class="compare-bar" aria-label="Store price comparison">
+            <div class="eyebrow">Multi-Vendor Transparency</div>
+            <h2 style="font-family:var(--font-display);font-size:1.35rem;">Compare Same Silhouette Across Registered Stores</h2>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Silhouette</th>
+                  <th>Store</th>
+                  <th>City</th>
+                  <th>Rating</th>
+                  <th>Est. Delivery</th>
+                  <th>Price</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div class="modal" id="details-modal" role="dialog" aria-label="Sneaker details">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 id="detail-title" style="font-family:var(--font-display);font-size:1.25rem;"></h3>
+      <button class="icon-btn" id="close-details-btn" aria-label="Close details">✕</button>
+    </div>
+    <div id="detail-body"></div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="shared/components.js"></script>
+  <script>
+    initSharedChrome('shop');
+
+    const CATALOG = SEED_SNEAKERS.map((item, idx) => ({
+      ...item,
+      sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+      colorway: ['Volt / Black', 'Off-White', 'Obsidian', 'Slate / Lime'][idx % 4],
+      material: ['Mesh', 'Leather', 'Suede', 'Canvas'][idx % 4],
+      availability: idx === 2 ? 'Low Stock' : 'In Stock',
+      delivery: idx % 2 === 0 ? '2–3 days' : '3–5 days',
+      description: 'Engineered for responsive cushioning, breathable lockdown, and verified authenticity from our partner boutique network.'
+    }));
+
+    const COMPARE_ROWS = [
+      { id: 'snk-01', name: 'Apex Volt Runner X', store: 'Kochi Sole Vault', city: 'Kochi', rating: 4.9, eta: '2 days', price: 11999 },
+      { id: 'snk-01', name: 'Apex Volt Runner X', store: 'SoleCraft Mumbai', city: 'Mumbai', rating: 4.8, eta: '3 days', price: 12499 },
+      { id: 'snk-03', name: 'Monolith Obsidian High', store: 'Capital Kicks', city: 'New Delhi', rating: 4.9, eta: '3 days', price: 16499 },
+      { id: 'snk-03', name: 'Monolith Obsidian High', store: 'Indiranagar Laces', city: 'Bengaluru', rating: 4.7, eta: '4 days', price: 15999 }
+    ];
+
+    function getFilteredProducts() {
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const brand = document.getElementById('filter-brand').value;
+      const size = document.getElementById('filter-size').value;
+      const color = document.getElementById('filter-color').value;
+      const material = document.getElementById('filter-material').value;
+      const city = document.getElementById('filter-city').value;
+      const avail = document.getElementById('filter-availability').value;
+      const maxPrice = Number(document.getElementById('filter-max-price').value);
+      const sort = document.getElementById('sort-select').value;
+
+      const list = CATALOG.filter(item =>
+        (!q || item.name.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q) || item.store.toLowerCase().includes(q)) &&
+        (cat === 'all' || item.category === cat) &&
+        (brand === 'all' || item.brand === brand) &&
+        (size === 'all' || item.sizes.includes(size)) &&
+        (color === 'all' || item.colorway === color) &&
+        (material === 'all' || item.material === material) &&
+        (city === 'all' || item.city === city) &&
+        (avail === 'all' || item.availability === avail) &&
+        item.price <= maxPrice
+      );
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'rating-desc') list.sort((a, b) => b.rating - a.rating);
+      if (sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+      return list;
+    }
+
+    function openDetailsModal(id) {
+      const item = CATALOG.find(s => s.id === id);
+      if (!item) return;
+      const discount = Math.round(((item.mrp - item.price) / item.mrp) * 100);
+      document.getElementById('detail-title').textContent = item.name;
+      document.getElementById('detail-body').innerHTML = `
+        <div class="details-grid">
+          <img src="${item.image}" alt="${item.name}" style="width:100%;border-radius:var(--radius-sm);aspect-ratio:4/3;" />
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:0.8rem;color:var(--accent);font-weight:700;">${item.brand} • ★ ${item.rating} • ${discount}% OFF</div>
+            <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;">${formatINR(item.price)} <span class="price-old">${formatINR(item.mrp)}</span></div>
+            <p style="font-size:0.88rem;color:var(--text-muted);">${item.description}</p>
+            <div style="font-size:0.82rem;color:var(--text-muted);">
+              <div><strong>Store:</strong> ${item.store} (${item.city})</div>
+              <div><strong>Material:</strong> ${item.material} • <strong>Colorway:</strong> ${item.colorway}</div>
+              <div><strong>Availability:</strong> ${item.availability} • <strong>Delivery:</strong> ${item.delivery}</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:auto;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="addToCart('${item.id}')">Add to Cart</button>
+              <a href="checkout.html" class="btn btn-outline btn-sm" style="flex:1;" onclick="addToCart('${item.id}')">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('global-overlay').classList.add('open');
+      document.getElementById('details-modal').classList.add('open');
+    }
+
+    function renderShop() {
+      const list = getFilteredProducts();
+      const wish = getWishlist();
+      document.getElementById('results-count').textContent = `Showing ${list.length} sneaker${list.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('shop-grid');
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border-dark);">No sneakers match these filters. Try resetting your criteria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(s => {
+        const pct = Math.round(((s.mrp - s.price) / s.mrp) * 100);
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${s.image}" alt="${s.name}" loading="lazy" />
+              <span class="product-tag">${pct}% OFF</span>
+              <button class="wish-btn ${wish.includes(s.id) ? 'active' : ''}" data-wish="${s.id}" onclick="toggleWishlist('${s.id}')" aria-label="Save ${s.name}">♥</button>
+            </div>
+            <div class="product-body">
+              <div class="product-meta">
+                <span>${s.brand} • ${s.category}</span>
+                <span>★ ${s.rating}</span>
+              </div>
+              <h3 class="product-title">${s.name}</h3>
+              <div class="product-store">${s.store} • ${s.city} • <span style="color:var(--accent);">${s.availability}</span></div>
+              <div class="product-footer">
+                <div class="price-wrap">
+                  <span class="price">${formatINR(s.price)}</span>
+                  <span class="price-old">${formatINR(s.mrp)}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart('${s.id}')">Add</button>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openDetailsModal('${s.id}')">View Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('compare-tbody').innerHTML = COMPARE_ROWS.map(r => `
+      <tr>
+        <td style="font-weight:600;">${r.name}</td>
+        <td>${r.store}</td>
+        <td>${r.city}</td>
+        <td>★ ${r.rating}</td>
+        <td>${r.eta}</td>
+        <td style="color:var(--accent);font-weight:700;">${formatINR(r.price)}</td>
+        <td><button class="btn btn-primary btn-sm" onclick="addToCart('${r.id}')">Add</button></td>
+      </tr>
+    `).join('');
+
+    ['filter-search', 'filter-category', 'filter-brand', 'filter-size', 'filter-color', 'filter-material', 'filter-city', 'filter-availability', 'sort-select']
+      .forEach(id => document.getElementById(id).addEventListener('input', renderShop));
+
+    const priceSlider = document.getElementById('filter-max-price');
+    priceSlider.addEventListener('input', () => {
+      document.getElementById('max-price-label').textContent = formatINR(priceSlider.value);
+      renderShop();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      document.getElementById('filter-search').value = '';
+      ['filter-category', 'filter-brand', 'filter-size', 'filter-color', 'filter-material', 'filter-city', 'filter-availability']
+        .forEach(id => document.getElementById(id).value = 'all');
+      document.getElementById('sort-select').value = 'featured';
+      priceSlider.value = 20000;
+      document.getElementById('max-price-label').textContent = formatINR(20000);
+      renderShop();
+    });
+
+    const closeDetails = () => {
+      document.getElementById('details-modal').classList.remove('open');
+      document.getElementById('global-overlay').classList.remove('open');
+    };
+    document.getElementById('close-details-btn').addEventListener('click', closeDetails);
+    document.getElementById('global-overlay').addEventListener('click', closeDetails);
+
+    renderShop();
+  </script>
+</body>
+</html>

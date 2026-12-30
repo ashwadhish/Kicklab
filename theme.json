@@ -1,0 +1,91 @@
+{
+  "brand": {
+    "name": "CUSTOM SNEAKER STUDIO",
+    "mark": "CS",
+    "tagline": "DESIGN YOUR OWN. WALK YOUR STYLE.",
+    "footerTagline": "Your Style. Your Sneakers. Your Rules."
+  },
+  "colors": {
+    "bgPrimary": "#101010",
+    "bgSecondary": "#161616",
+    "bgElevated": "#1f1f1f",
+    "bgLight": "#F5F3EF",
+    "bgWhite": "#FFFFFF",
+    "textLight": "#F5F3EF",
+    "textDark": "#101010",
+    "textMuted": "#B8B8B8",
+    "textMutedDark": "#555555",
+    "accent": "#D5FF38",
+    "accentHover": "#c2eb28"
+  },
+  "typography": {
+    "display": "'Space Grotesk', system-ui, sans-serif",
+    "body": "'Inter', system-ui, sans-serif"
+  },
+  "radii": {
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "pill": "999px"
+  },
+  "studio": {
+    "palette": ["#101010", "#F5F3EF", "#D5FF38", "#B8B8B8", "#FF3B30", "#0A84FF", "#FF9F0A", "#7C3AED"],
+    "defaultModel": "Apex Volt Silhouette",
+    "defaultBasePrice": 12999,
+    "fees": {
+      "leatherOrSuede": 1200,
+      "pattern": 799,
+      "customText": 499,
+      "graphicUpload": 999
+    }
+  },
+  "checkout": {
+    "taxRate": 0.18,
+    "coupons": {
+      "CSS10": 0.1,
+      "KICKS15": 0.15
+    },
+    "shipping": {
+      "standard": 199,
+      "express": 499
+    }
+  },
+  "trackingStages": [
+    "Order placed",
+    "Order confirmed",
+    "Processing",
+    "Packed",
+    "Shipped",
+    "Out for delivery",
+    "Delivered"
+  ],
+  "navLinks": [
+    { "key": "home", "label": "Home", "href": "index.html" },
+    { "key": "shop", "label": "Shop", "href": "shop.html" },
+    { "key": "customize", "label": "Customize", "href": "customize.html" },
+    { "key": "stores", "label": "Stores", "href": "stores.html" },
+    { "key": "locations", "label": "Locations", "href": "locations.html" },
+    { "key": "about", "label": "About Us", "href": "about.html" },
+    { "key": "contact", "label": "Contact", "href": "contact.html" }
+  ],
+  "footerLinks": {
+    "platform": [
+      { "label": "About Us", "href": "about.html" },
+      { "label": "Shop Marketplace", "href": "shop.html" },
+      { "label": "Design Studio", "href": "customize.html" },
+      { "label": "Find Stores", "href": "locations.html" }
+    ],
+    "partners": [
+      { "label": "Become a Seller", "href": "stores.html" },
+      { "label": "Delivery Information", "href": "delivery.html" },
+      { "label": "Payment Methods", "href": "payments.html" },
+      { "label": "Returns & Refunds", "href": "legal.html" }
+    ],
+    "legal": [
+      { "label": "Privacy Policy", "href": "legal.html" },
+      { "label": "Terms & Conditions", "href": "legal.html" },
+      { "label": "Instagram", "href": "https://instagram.com", "external": true },
+      { "label": "YouTube", "href": "https://youtube.com", "external": true }
+    ]
+  }
+}
